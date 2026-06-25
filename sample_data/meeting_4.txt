@@ -1,0 +1,89 @@
+John (Product Manager):
+The objective today is to evaluate whether JWT implementation is still the right direction given recent security incidents across the industry.
+
+Sarah (Engineering Manager):
+It's a valid question. JWTs are powerful but often misconfigured.
+
+Alex (Backend Engineer):
+Most public incidents aren't caused by JWTs themselves. They're usually caused by weak key management, improper validation, or excessive token lifetimes.
+
+Emily (Frontend Engineer):
+Can you provide examples?
+
+Alex:
+For example, accepting unsigned tokens, failing to validate issuer claims, or storing tokens insecurely on the client.
+
+Sarah:
+Those are implementation issues rather than protocol issues.
+
+John:
+How do we avoid those mistakes?
+
+Alex:
+Strict validation rules. Verify signatures, issuer, audience, expiration, and token type for every request.
+
+Emily:
+What about logout functionality?
+
+Alex:
+Logout becomes more complex because access tokens remain valid until expiration. That's why short expiration periods matter.
+
+Sarah:
+Refresh token revocation also helps.
+
+John:
+What performance gains are we expecting?
+
+Alex:
+Authentication database traffic should decrease by roughly 70%. API authentication latency should improve as well.
+
+Emily:
+That's substantial.
+
+Sarah:
+Scalability benefits are equally important. We're planning significant growth next year.
+
+John:
+Would this architecture support multi-region deployments?
+
+Alex:
+Much better than our current session-based model. Stateless validation reduces cross-region dependencies.
+
+Sarah:
+That's one reason platform engineering supports the proposal.
+
+John:
+Let's talk timelines.
+
+Alex:
+Implementation is progressing as planned.
+
+Emily:
+Frontend prototype is already working in development environments.
+
+Sarah:
+Backend token validation services are under active development.
+
+John:
+Any blockers?
+
+Alex:
+Key management integration is taking longer than expected.
+
+Sarah:
+But not enough to impact the release date yet.
+
+John:
+Current target?
+
+Sarah:
+Beta release in four weeks.
+
+Emily:
+Customer pilot in five weeks.
+
+Alex:
+General availability in seven weeks.
+
+John:
+Excellent. Let's continue tracking security requirements closely.

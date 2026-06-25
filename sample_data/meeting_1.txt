@@ -1,0 +1,77 @@
+John (Product Manager):
+Thanks everyone for joining. The main agenda today is the authentication redesign. We've received feedback from enterprise customers that our current session-based authentication model is difficult to integrate with third-party services. We need to discuss moving toward JWT-based authentication and align on release timelines.
+
+Sarah (Engineering Manager):
+Agreed. The current implementation has become a bottleneck. Session management requires constant database lookups, and scaling horizontally is becoming more expensive. JWTs could help reduce that overhead, but we need to evaluate the security implications carefully.
+
+Alex (Backend Engineer):
+From the backend perspective, JWT adoption makes sense. We can issue signed access tokens and verify them without hitting the database on every request. That would significantly improve API response times and reduce load on our authentication service.
+
+Emily (Frontend Engineer):
+How would this affect frontend implementation? Right now, we're relying on server-managed sessions and cookies.
+
+Alex:
+The frontend would receive access and refresh tokens after login. Access tokens would be attached to API requests, while refresh tokens would be used to obtain new access tokens when they expire.
+
+John:
+What's the recommended expiration period?
+
+Alex:
+I suggest 15-minute access tokens and 7-day refresh tokens. That limits exposure if a token is compromised.
+
+Sarah:
+What about token revocation? One criticism of JWTs is that they are stateless.
+
+Alex:
+That's true. We can maintain a revocation list for high-risk scenarios such as password resets, account suspension, or suspected compromise. We don't need to check it for every request, only under specific circumstances.
+
+Emily:
+Where should tokens be stored? Local storage is convenient but has security concerns.
+
+Alex:
+I strongly recommend HttpOnly secure cookies for refresh tokens. Access tokens can remain in memory on the client side.
+
+Sarah:
+I agree. We should avoid exposing long-lived credentials to JavaScript whenever possible.
+
+John:
+Any migration concerns?
+
+Alex:
+We'll need dual authentication support for at least one release cycle. Existing sessions should continue working while JWT authentication rolls out gradually.
+
+Emily:
+That means frontend logic needs to support both mechanisms temporarily.
+
+Sarah:
+Can we estimate implementation effort?
+
+Alex:
+Backend work is approximately three weeks. That includes token issuance, validation, refresh flows, logging, monitoring, and migration support.
+
+Emily:
+Frontend changes should take around two weeks, including login flows, token refresh handling, and testing.
+
+John:
+What are the major security risks?
+
+Alex:
+Token leakage is the biggest concern. If access tokens are stolen, attackers can impersonate users until expiration. That's why short expiration times are important.
+
+Sarah:
+We should also rotate signing keys periodically.
+
+Alex:
+Absolutely. Key rotation should be built into the design from the start.
+
+Emily:
+Do we need changes to user experience?
+
+John:
+Minimal changes if possible. Users shouldn't notice the migration.
+
+Sarah:
+Then let's proceed with a phased rollout. Development starts next sprint, internal testing follows, and production release is targeted six weeks from now.
+
+John:
+Sounds good. I'll update the roadmap and communicate timelines to stakeholders.

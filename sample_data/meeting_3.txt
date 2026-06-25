@@ -1,0 +1,95 @@
+John (Product Manager):
+We've received several security audit findings related to authentication. Let's discuss how the JWT redesign addresses them.
+
+Sarah (Engineering Manager):
+The auditors highlighted excessive session lifetimes and limited visibility into authentication events.
+
+Alex (Backend Engineer):
+JWT implementation gives us an opportunity to modernize logging and auditing. Every issued token can include metadata that improves traceability.
+
+Emily (Frontend Engineer):
+Will that increase token size significantly?
+
+Alex:
+Slightly, but not enough to impact performance meaningfully.
+
+John:
+Can you summarize the proposed flow?
+
+Alex:
+Users authenticate normally. The authentication service issues an access token and refresh token. APIs validate access tokens locally using public keys. When tokens expire, the frontend requests a new access token using the refresh token.
+
+Sarah:
+What security improvements are included?
+
+Alex:
+Short-lived access tokens, refresh token rotation, signing key rotation, anomaly detection, and centralized audit logging.
+
+Emily:
+Explain refresh token rotation.
+
+Alex:
+Every refresh operation issues a new refresh token and invalidates the previous one. If an old refresh token is reused, we can detect possible compromise.
+
+Sarah:
+That's important because replay attacks are becoming more common.
+
+John:
+How much infrastructure work is needed?
+
+Alex:
+We'll need a token service, key management integration, monitoring pipelines, and revocation support.
+
+Emily:
+Any browser compatibility issues?
+
+Alex:
+Nothing major. Modern browsers fully support secure cookie mechanisms.
+
+Sarah:
+What dependencies could affect release dates?
+
+Alex:
+Security team approval and infrastructure provisioning.
+
+John:
+Can we parallelize those efforts?
+
+Sarah:
+Yes. I'll coordinate with platform engineering and security teams.
+
+Emily:
+When do frontend requirements become final?
+
+Alex:
+By the end of this week.
+
+Emily:
+Perfect. That allows us to begin implementation immediately.
+
+John:
+Let's review milestones.
+
+Sarah:
+Week one: finalize design.
+
+Alex:
+Weeks two and three: backend implementation.
+
+Emily:
+Weeks two and three: frontend implementation.
+
+Sarah:
+Week four: integration testing.
+
+John:
+Week five?
+
+Alex:
+Security review and performance testing.
+
+Sarah:
+Week six: limited production rollout.
+
+John:
+Excellent. I'll communicate that schedule externally.
